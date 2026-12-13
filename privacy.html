@@ -48,6 +48,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
             padding: 20px 40px;
             border-bottom: 1px solid rgba(0, 243, 255, 0.3);
             background: rgba(5, 5, 5, 0.95);
@@ -71,10 +73,16 @@
             border-radius: 4px;
         }
 
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
         .nav-links a {
             color: #9ca3af;
             text-decoration: none;
-            margin-left: 20px;
             font-size: 0.9rem;
             transition: 0.3s;
         }
@@ -92,16 +100,16 @@
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 3rem;
+            font-size: clamp(1.8rem, 6vw, 3rem);
             text-transform: uppercase;
-            letter-spacing: 6px;
+            letter-spacing: clamp(2px, 1.2vw, 6px);
             margin: 0;
             color: var(--neon-blue);
             text-shadow: 0 0 15px var(--neon-blue);
         }
 
         .subtitle {
-            font-size: 1.1rem;
+            font-size: clamp(0.85rem, 2.4vw, 1.1rem);
             margin-top: 15px;
             letter-spacing: 2px;
             color: var(--neon-pink);
@@ -223,6 +231,41 @@
         a:hover {
             color: var(--neon-pink);
         }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 16px 20px;
+                justify-content: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            header {
+                padding: 36px 16px 24px;
+            }
+            .container {
+                margin: 20px auto 30px;
+                padding: 0 16px;
+            }
+            .step-card {
+                padding: 20px 18px;
+                margin-bottom: 24px;
+            }
+            h2 {
+                font-size: 1.25rem;
+                letter-spacing: 1px;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .cta-button {
+                padding: 12px 20px;
+                font-size: 0.82rem;
+            }
+            footer {
+                padding: 28px 16px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -260,7 +303,9 @@
             <h2>Data We Collect</h2>
             <ul>
                 <li><strong>Authentication:</strong> We use Google Sign-In to authenticate users. We collect your Google ID and email address solely to manage your account identity and "Neural Pulse" balance.</li>
-                <li><strong>Game Data & Local Sovereignty:</strong> All game sessions, character statistics, and narrative campaign logs are stored locally on your device or in your personal Google Drive (App Data folder). We do not store your campaign narrative data on our servers.</li>
+                <li><strong>Game Data &amp; Local Sovereignty:</strong> All game sessions, character statistics, and narrative campaign logs are stored locally on your device or in your personal Google Drive (App Data folder). We do not store your campaign narrative data on our servers.</li>
+                <li><strong>Support &amp; Bug Reports:</strong> If you submit feedback or a bug report using the in-app <strong>REPORT</strong> tool, we store your submission category, message, and optional contact email strictly to diagnose issues and respond to support inquiries.</li>
+                <li><strong>Optional Advertising Data:</strong> If you choose to watch optional rewarded video ads to earn free Neural Pulses, our ad partner (Google AdMob) may collect device advertising identifiers and ad interaction data in accordance with Google's privacy policies.</li>
             </ul>
         </div>
 
@@ -271,7 +316,7 @@
             <p>We use your authentication data strictly to:</p>
             <ul>
                 <li>Provide seamless account access across multiple authorized devices.</li>
-                <li>Manage and protect your "Neural Pulse" (in-app currency) transactions.</li>
+                <li>Manage and protect your "Neural Pulse" (in-app currency) transactions and server-synced directive rewards.</li>
                 <li>Provide technical support, error resolution, and essential service updates.</li>
             </ul>
         </div>
@@ -283,7 +328,8 @@
             <p>The App integrates with the following trusted third-party services:</p>
             <ul>
                 <li><strong>Google Play Services:</strong> Used for secure user authentication and Google Play in-app purchases.</li>
-                <li><strong>Google Drive API:</strong> Allows you to sync game save snapshots to your own cloud storage. We only access the dedicated "App Data" folder and cannot access any other files in your Google Drive.</li>
+                <li><strong>Google AdMob:</strong> Delivers strictly optional rewarded video ads when you choose to watch an ad for bonus Neural Pulses.</li>
+                <li><strong>Google Drive API:</strong> Allows you to sync game save snapshots to your own cloud storage and optionally export stories to Google Docs. We only access the dedicated "App Data" folder and files created by Cytory.</li>
                 <li><strong>OpenAI / Anthropic:</strong> Used to generate dynamic AI narrative content. Your gameplay actions are transmitted anonymously; no personally identifiable information (PII) is included in AI requests.</li>
             </ul>
         </div>

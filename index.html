@@ -74,6 +74,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
             padding: 20px 40px;
             border-bottom: 1px solid rgba(0, 243, 255, 0.3);
             background: rgba(5, 5, 5, 0.95);
@@ -97,10 +99,16 @@
             border-radius: 4px;
         }
 
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
         .nav-links a {
             color: #9ca3af;
             text-decoration: none;
-            margin-left: 20px;
             font-size: 0.9rem;
             transition: 0.3s;
         }
@@ -110,7 +118,7 @@
         }
 
         header {
-            min-height: 80vh;
+            min-height: 75vh;
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -132,16 +140,16 @@
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 4rem;
+            font-size: clamp(2.1rem, 8vw, 4rem);
             text-transform: uppercase;
-            letter-spacing: 10px;
+            letter-spacing: clamp(4px, 1.8vw, 10px);
             margin: 0;
             color: var(--neon-blue);
             text-shadow: 0 0 15px var(--neon-blue);
         }
 
         .subtitle {
-            font-size: 1.2rem;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
             margin-top: 20px;
             letter-spacing: 2px;
             color: var(--neon-pink);
@@ -261,8 +269,56 @@
             color: var(--neon-pink);
         }
 
+        code {
+            background: rgba(0, 243, 255, 0.08);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 3px;
+            padding: 1px 5px;
+            font-size: 0.88em;
+            color: var(--neon-blue);
+        }
+
+        .hero-community {
+            margin-top: 18px;
+            font-size: 0.85rem;
+            color: #9ca3af;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
         .glitch {
             position: relative;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 16px 20px;
+                justify-content: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            header {
+                min-height: auto;
+                padding: 40px 16px;
+            }
+            .container {
+                margin: 30px auto;
+                padding: 16px;
+            }
+            section {
+                padding: 20px 18px;
+                margin-bottom: 30px;
+            }
+            .cta-button {
+                padding: 12px 20px;
+                font-size: 0.82rem;
+            }
+            footer {
+                padding: 28px 16px;
+            }
         }
     </style>
 </head>
@@ -291,9 +347,12 @@
         <div style="margin-top: 25px; display: flex; gap: 15px; flex-wrap: wrap; justify-content: center;">
             <a href="https://play.google.com/store/apps/details?id=com.cytory.cytorygame" class="cta-button cta-play" target="_blank">▶ GET IT ON GOOGLE PLAY</a>
             <a href="handbook.html" class="cta-button" style="border-color: var(--neon-pink); color: var(--neon-pink);">Player Handbook</a>
-            <a href="privacy.html" class="cta-button" style="border-color: #9ca3af; color: #e5e7eb;">Privacy Policy</a>
-            <a href="https://discord.gg/2rZF5uuzc" class="cta-button" target="_blank" style="border-color: #5865F2; color: #5865F2;">Discord</a>
-            <a href="https://www.facebook.com/groups/1589891669272849" class="cta-button" target="_blank" style="border-color: #1877F2; color: #1877F2;">Facebook Group</a>
+        </div>
+        <div class="hero-community">
+            <span>Community:</span>
+            <a href="https://discord.gg/2rZF5uuzc" target="_blank" style="color: #818cf8; font-weight: bold;">Discord Server</a>
+            <span>&middot;</span>
+            <a href="https://www.facebook.com/groups/1589891669272849" target="_blank" style="color: #60a5fa; font-weight: bold;">Facebook Group</a>
         </div>
     </header>
 
@@ -301,13 +360,16 @@
         <section style="border-left-color: var(--neon-amber); background: rgba(253, 230, 138, 0.03);">
             <h2 style="color: var(--neon-amber);">Version 1.26 Release Highlights</h2>
             <ul>
-                <li><strong>Player-Facing 3D D20 Combat:</strong> Single D20 roll per combat pulse—rolls 10–20 deal player damage with zero retaliation, rolls 1–9 trigger a living enemy counterattack, and eliminated foes (<code>☠️DEAD</code>) stay permanently dead.</li>
-                <li><strong>Interactive High-Stakes Exploration Rolls:</strong> Routine story beats flow smoothly, while high-reward infiltration actions (hacking ICE, cracking vaults, stealth, persuasion) and periodic recon checks automatically launch the 3D D20 roll modal—zero hidden rolls.</li>
-                <li><strong>Flexible Hybrid 75-Pulse Story Pacing:</strong> Soft phase windows allow natural story acceleration, protect active battles from mid-fight cutoffs, guarantee Climax Boss spawns, and always deliver a full Phase 5 Exfiltration epilogue.</li>
-                <li><strong>15-Turn Boss Combat Scaling:</strong> Balanced boss HP pools (<code>1.2 &times; SquadSize &times; AvgHP</code>) and squad-scaled damage (<code>2 &times; SquadHP / 15</code>) keep boss fights taut at ~15 pulses across any party size.</li>
-                <li><strong>Shared 50-Slot Cargo Pool:</strong> Squad-wide shared inventory for scavenged loot and 11 individual loadout slots per operative.</li>
-                <li><strong>Predictable Tactical Card Layout:</strong> Enemies and Bosses listed first on the left, followed by squad members in original creation order.</li>
-                <li><strong>Auto-Detect Local Dev Server:</strong> Instant automatic switching between local dev backends and live Railway servers.</li>
+                <li><strong>5-Act Campaign Progression &amp; Goal Finale:</strong> Complete 4 escalating One-Shots (Acts 1&ndash;4) plus a 5th Goal-Driven Campaign Finale One-Shot (Act 5, <code>1.35&times;</code> Final Boss HP) directly tied to your selected Campaign Goal, then relocate to a new District &amp; Goal for Chapter N+1.</li>
+                <li><strong>Guaranteed Server-Side Boss Payouts:</strong> Defeating each Act's Phase 4 Boss deterministically awards squad-wide Credits (<code>600&ndash;2,500 CR</code>), Tuning Points (<code>+5 to +10 PTS</code>), and guaranteed Rare-to-Mythic gear into your 50-slot cargo pool.</li>
+                <li><strong>Campaign &amp; Full Chronicle Tracker:</strong> Replaces the legacy mission list with a 5-Act progress bar, next payout preview, 1-tap Abort One-Shot reset, and a complete persistent history of every cleared Act, defeated Boss, retreat, and district relocation.</li>
+                <li><strong>Gameplay-First OPS Directives &amp; Fair Pulse Costs:</strong> Overhauled Daily, Weekly, and Monthly Fixer Directives with zero forced ad gates, server-synced Pulse rewards (<code>+2</code> daily &amp; <code>+20</code> monthly), live Main Menu claim badges, and lowered micro-costs across the board (<code>1 Pulse</code> Rerolls &amp; Market Refreshes, <code>3 Pulse</code> Nano-Revives, <code>50% Max HP</code> Emergency Heals, and free Cyberware installation).</li>
+                <li><strong>1-Tap Auto-Equip &amp; Smart Neural Tuning:</strong> Instantly equip your strongest weapon, Reflex-optimal armor, strain-safe cyberware chassis, vehicle, and utility belt in Inventory, or tap <code>AUTO_ASSIGN</code> in Neural Tuning to preview archetype-weighted stat builds before confirming.</li>
+                <li><strong>Special Ability Popup Modal:</strong> Selecting a class subroutine now opens a clean centered modal popup (matching the 3D D20 roll modal) instead of injecting inline controls into the chat feed.</li>
+                <li><strong>Player-Facing 3D D20 Combat &amp; Unlimited Rerolls:</strong> Single D20 roll per combat pulse&mdash;rolls 10&ndash;20 deal player damage with zero retaliation, rolls 1&ndash;9 trigger a living enemy counterattack, eliminated foes (<code>☠️DEAD</code>) stay permanently dead, and you can reroll any active check as many times as you have Free Rerolls or Pulses.</li>
+                <li><strong>Interactive High-Stakes Exploration Rolls:</strong> Routine story beats flow smoothly, while high-reward infiltration actions (hacking ICE, cracking vaults, stealth, persuasion) and periodic recon checks automatically launch the 3D D20 roll modal&mdash;zero hidden rolls.</li>
+                <li><strong>Flexible Hybrid 75-Pulse Story Pacing:</strong> Soft phase windows allow natural story acceleration, protect active battles from mid-fight cutoffs, guarantee Climax Boss spawns, and reset cleanly to Phase 1 of the same Act (0 rewards) if you retreat from a Boss.</li>
+                <li><strong>Modern Android 15+ Support:</strong> Full 16 KB memory page-size compatibility for the latest Android devices alongside Google Play Games on PC support.</li>
             </ul>
         </section>
 
@@ -318,7 +380,7 @@
 
         <section>
             <h2>Immersive Character Customization</h2>
-            <p>Choose your archetype—whether you're a disciplined <strong>Vanguard</strong>, a digital-weaving <strong>Cipher</strong>, a reconnaissance <strong>Pathfinder</strong>, an <strong>Enforcer</strong>, a <strong>MadTech</strong>, a <strong>Siren</strong>, or a <strong>Techie</strong>. Manage your core attributes, skill levels, and ability subroutines as your crew evolves.</p>
+            <p>Choose from 8 distinct archetypes&mdash;whether you're a disciplined <strong>Vanguard</strong>, a digital-weaving <strong>Cipher</strong>, a stealthy <strong>Ghost</strong>, a reconnaissance <strong>Pathfinder</strong>, a heavy <strong>Enforcer</strong>, a nanotech-healing <strong>MadTech</strong>, a manipulative <strong>Siren</strong>, or an inventive <strong>Techie</strong>. Manage your core attributes, skill levels, and ability subroutines as your crew evolves across multi-chapter campaigns.</p>
         </section>
 
         <section>

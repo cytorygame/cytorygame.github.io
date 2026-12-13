@@ -48,6 +48,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
             padding: 20px 40px;
             border-bottom: 1px solid rgba(0, 243, 255, 0.3);
             background: rgba(5, 5, 5, 0.95);
@@ -71,10 +73,16 @@
             border-radius: 4px;
         }
 
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
         .nav-links a {
             color: #9ca3af;
             text-decoration: none;
-            margin-left: 20px;
             font-size: 0.9rem;
             transition: 0.3s;
         }
@@ -92,16 +100,16 @@
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            font-size: 3rem;
+            font-size: clamp(1.8rem, 6vw, 3rem);
             text-transform: uppercase;
-            letter-spacing: 6px;
+            letter-spacing: clamp(2px, 1.2vw, 6px);
             margin: 0;
             color: var(--neon-blue);
             text-shadow: 0 0 15px var(--neon-blue);
         }
 
         .subtitle {
-            font-size: 1.1rem;
+            font-size: clamp(0.85rem, 2.4vw, 1.1rem);
             margin-top: 15px;
             letter-spacing: 2px;
             color: var(--neon-pink);
@@ -316,6 +324,72 @@
         a:hover {
             color: var(--neon-pink);
         }
+
+        code {
+            background: rgba(0, 243, 255, 0.08);
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            border-radius: 3px;
+            padding: 1px 5px;
+            font-size: 0.88em;
+            color: var(--neon-blue);
+        }
+
+        .table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+
+        .table-wrap table {
+            margin-top: 0;
+            margin-bottom: 0;
+            min-width: 540px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 16px 20px;
+                justify-content: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            header {
+                padding: 36px 16px 24px;
+            }
+            .toc-bar {
+                margin: 16px 16px 0;
+                padding: 12px 14px;
+            }
+            .container {
+                margin: 20px auto 30px;
+                padding: 0 16px;
+            }
+            .step-card {
+                padding: 20px 18px;
+                margin-bottom: 24px;
+            }
+            h2 {
+                font-size: 1.25rem;
+                letter-spacing: 1px;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            th, td {
+                padding: 9px;
+                font-size: 0.8rem;
+            }
+            .cta-button {
+                padding: 12px 20px;
+                font-size: 0.82rem;
+            }
+            footer {
+                padding: 28px 16px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -341,19 +415,41 @@
     <!-- QUICK JUMP TABLE OF CONTENTS -->
     <div class="toc-bar">
         <span class="toc-title">⚡ QUICK JUMP:</span>
+        <a href="#sec-00">00. Full Loop</a>
         <a href="#sec-01">01. Classes</a>
         <a href="#sec-02">02. Waves</a>
         <a href="#sec-03">03. D20 Math</a>
         <a href="#sec-04">04. Equipment</a>
         <a href="#sec-05">05. Tuning</a>
         <a href="#sec-06">06. HUD Guide</a>
-        <a href="#sec-07">07. Directives</a>
+        <a href="#sec-07">07. Directives &amp; Economy</a>
         <a href="#sec-08">08. Saves</a>
         <a href="#sec-roadmap">Roadmap</a>
         <a href="#sec-troubleshooting">Troubleshooting</a>
     </div>
 
     <div class="container">
+
+        <!-- SECTION 00: END-TO-END CAMPAIGN LIFECYCLE -->
+        <div class="step-card" id="sec-00">
+            <div class="step-number">SECTION 00</div>
+            <h2>End-to-End Game Flow &amp; Subsequent Campaigns (Chapter N+1)</h2>
+            <p>New to the Night-Sprawl? Here is the complete end-to-end loop from your first sign-in through finishing Act 5 and carrying your veteran squad into subsequent chapters:</p>
+            <ol>
+                <li><strong>Sign In &amp; Claim Daily Resources:</strong> New accounts receive <strong>+50 Neural Pulses</strong>. Every UTC day you sign in, claim <strong>+4 Daily Login Pulses</strong> and start with at least <strong>1 Free Tactical Reroll</strong>.</li>
+                <li><strong>Build Your Crew (CREW):</strong> Create 1 to 10 persistent operatives (or tap <code>🎲 RANDOMIZE_UNIT_SPECS</code> for instant builds) across 5 Origins and 8 Archetypes. Operatives are saved locally as reusable templates across campaigns.</li>
+                <li><strong>Launch a Campaign (STORY):</strong> Pick your starting District, choose a <strong>Campaign Goal</strong> (curated, random, or custom), and select your active starting squad.</li>
+                <li><strong>Play Through Acts 1&ndash;4 (One-Shot Waves):</strong> Each Act flows through 5 flexible phases&mdash;<em>The Hook</em>, <em>Scouting</em>, <em>Complication &amp; Skirmishes</em>, <em>Phase 4 Climax Boss</em>, and <em>Phase 5 Exfiltration</em>. Every turn awards <strong>+1 Tuning Point (PTS)</strong> to your entire active squad, and every Phase 4 Boss victory guarantees squad-wide Credits, bonus PTS, and Rare-to-Legendary loot.</li>
+                <li><strong>Rest, Gear Up &amp; Tune Between Acts:</strong> Finishing Phase 5 automatically restores conscious operatives to full HP, Energy, and AP. Spend Boss Credits at the <strong>Fleshsmith</strong>, tap <strong>AUTO_EQUIP</strong> in Inventory for an instant optimal loadout, open <strong>Neural Tuning</strong> (<code>AUTO_ASSIGN</code> &rarr; preview &rarr; <code>CONFIRM</code>) to spend PTS, or swap operatives with <code>ROSTER [1P]</code>.</li>
+                <li><strong>Conquer ★ Act 5 (The Goal Finale):</strong> Your 5th Act directly confronts the faction or mastermind behind your Campaign Goal with a boosted <code>1.35&times;</code> Final Boss and the highest payout (<code>+2,500 CR</code>, <code>+10 PTS</code>, and guaranteed Legendary/Mythic gear).</li>
+                <li><strong>Continue Into Subsequent Campaigns (Chapter N+1) or Archive:</strong> Completing Act 5's Phase 5 Epilogue appends a gold <strong>Chapter Complete &amp; Relocation</strong> card directly beneath the epilogue in your story feed. From there you can either:
+                    <ul>
+                        <li><strong>Relocate for Chapter N+1:</strong> Choose a brand-new District and a new Campaign Goal to launch <strong>Chapter 2, 3, N+1 (Act 1/5)</strong> immediately&mdash;carrying forward your entire veteran crew, attributes, cyberware, inventory, credits, world impacts, and full multi-chapter <strong>Campaign Chronicle</strong> (with a full conscious squad rest).</li>
+                        <li><strong>Archive to Vault &amp; Export:</strong> Move the completed story into Cold Storage (<strong>VAULT</strong>) and export the entire narrative log into a formatted Google Doc.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
 
         <!-- SECTION 1: ARCHETYPES & ORIGINS -->
         <div class="step-card" id="sec-01">
@@ -371,6 +467,7 @@
             </ul>
 
             <h3>Combat Archetypes</h3>
+            <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
@@ -397,25 +494,31 @@
                         <td><strong>Techie</strong></td>
                         <td>d8</td>
                         <td>Neural / Reflex</td>
-                        <td>Device engineering & automated defense. Uses <em>System Override</em>, <em>Stitch Protocol</em>, and <em>Automated Grid</em>.</td>
+                        <td>Device engineering &amp; automated defense. Uses <em>System Override</em>, <em>Stitch Protocol</em>, and <em>Automated Grid</em>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ghost</strong></td>
+                        <td>d8</td>
+                        <td>Reflex / Insight</td>
+                        <td>Stealth infiltrator &amp; precision ambusher. Excels at unseen entry, silent takedowns, and evasion.</td>
                     </tr>
                     <tr>
                         <td><strong>Enforcer</strong></td>
                         <td>d12</td>
                         <td>Power / Reflex</td>
-                        <td>Heavy armor & ballistic devastation. Unarmored Defense equals 10 + Dex + Con.</td>
+                        <td>Heavy armor &amp; ballistic devastation. Unarmored Defense equals 10 + Dex + Con.</td>
                     </tr>
                     <tr>
                         <td><strong>Pathfinder</strong></td>
                         <td>d10</td>
                         <td>Reflex / Insight</td>
-                        <td>Reconnaissance, stealth, and critical precision strikes in hazardous sectors.</td>
+                        <td>Reconnaissance, tracking, and critical precision strikes across physical and digital sectors.</td>
                     </tr>
                     <tr>
                         <td><strong>MadTech</strong></td>
                         <td>d8</td>
-                        <td>Neural / Power</td>
-                        <td>Experimental technology, chaotic energy bursts, and hazardous field overloads.</td>
+                        <td>Neural / Integrity</td>
+                        <td>Medical technology &amp; nanotech survival specialist focused on squad restoration, trauma stabilization, and bio-augments.</td>
                     </tr>
                     <tr>
                         <td><strong>Siren</strong></td>
@@ -425,6 +528,7 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
         </div>
 
         <!-- SECTION 2: NARRATIVE WAVES & MISSION PACING -->
@@ -434,6 +538,7 @@
             <p>Every story campaign in Cytory flows through structured, 75-turn <strong>One-Shot Narrative Waves</strong> governed by real-time neural pacing. Starting a new mission or concluding an old one resets the wave counter to <strong>Turn 1</strong> for that specific objective:</p>
 
             <h3>The 5-Phase One-Shot Narrative Arc (Flexible Hybrid Pacing)</h3>
+            <div class="table-wrap">
             <table>
                 <thead>
                     <tr>
@@ -489,13 +594,63 @@
                     </tr>
                 </tbody>
             </table>
+            </div>
 
-            <h3>Flexible Hybrid Pacing &amp; Continuous Waves</h3>
+            <h3>5-Act Campaign Progression &amp; Guaranteed Boss Payouts</h3>
+            <p>Each Campaign Chapter consists of <strong>5 Acts</strong>: <strong>4 build-up One-Shots (Acts 1&ndash;4)</strong> that escalate toward your district objective, followed by a <strong>5th Goal-Driven Campaign Finale One-Shot (Act 5)</strong> directly confronting the mastermind or faction behind your selected Campaign Goal. Defeating the Phase 4 Boss of each Act automatically awards guaranteed squad-wide payouts and logs the victory to your persistent <strong>Campaign Chronicle</strong>:</p>
+            <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Campaign Act</th>
+                        <th>Role in Campaign</th>
+                        <th>Boss Scaling</th>
+                        <th>Guaranteed Squad Payout (On Boss Victory)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Act 1</strong></td>
+                        <td>Opening One-Shot</td>
+                        <td>1.2&times; Squad HP</td>
+                        <td>+600 CR &amp; +5 PTS per operative + 1 Rare item</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Act 2</strong></td>
+                        <td>Escalation One-Shot</td>
+                        <td>1.2&times; Squad HP</td>
+                        <td>+800 CR &amp; +5 PTS per operative + 1 Rare / Exceptional item</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Act 3</strong></td>
+                        <td>Mid-Campaign Turning Point</td>
+                        <td>1.2&times; Squad HP</td>
+                        <td>+1,000 CR &amp; +6 PTS per operative + 1 Exceptional item</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Act 4</strong></td>
+                        <td>Pre-Finale Showdown</td>
+                        <td>1.2&times; Squad HP</td>
+                        <td>+1,200 CR &amp; +6 PTS per operative + 1 Exceptional / Legendary item</td>
+                    </tr>
+                    <tr>
+                        <td><strong>★ Act 5 (Finale)</strong></td>
+                        <td>Goal-Driven Campaign Finale</td>
+                        <td>1.35&times; Squad HP</td>
+                        <td>+2,500 CR &amp; +10 PTS per operative + 1 Legendary / Mythic item</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
+
+            <h3>Flexible Hybrid Pacing, Boss Retreats &amp; Multi-Chapter Relocation</h3>
             <ul>
-                <li><strong>Mission-Relative Turn 1:</strong> Accepting a new contract resets the pacing clock to Phase 1, Turn 1 for that objective, ensuring every mission gets a complete 5-phase story arc.</li>
-                <li><strong>Natural Early Acceleration:</strong> Once a phase clears its minimum turn floor and the squad is out of combat, strong tactical plays or story breakthroughs smoothly advance to the next phase instead of stalling for arbitrary turn counts.</li>
+                <li><strong>Story-Only Combat Firewall:</strong> Phases 1, 2, and 5 strictly block combat so briefings, scouting, and exfiltration epilogues are never hijacked by random fights.</li>
+                <li><strong>Natural Early Acceleration &amp; Anti-Stall Momentum:</strong> Once a phase clears its minimum turn floor and the squad is out of combat, strong tactical plays or post-skirmish breakthroughs advance the story toward the next objective or Climax Boss while filtering out repetitive quick-action loops.</li>
                 <li><strong>Combat Boundary Protection:</strong> Active battles in Phase 3 or Phase 4 are never interrupted mid-fight by a turn counter; the phase stretches cleanly until the fight resolves.</li>
-                <li><strong>Guaranteed Boss &amp; Full Epilogue:</strong> Defeating or escaping the Phase 4 Boss jumps directly to Phase 5, Turn 1 so you always receive a full 5-turn Conclusion &amp; Exfiltration wrap-up before seamlessly rolling into the next Narrative Wave!</li>
+                <li><strong>Boss Victory vs. Retreat / Trauma Evac:</strong> Defeating a Phase 4 Boss locks in your guaranteed Act payout and jumps to Phase 5, Turn 1 for a full Exfiltration epilogue. Retreating from a Boss (roll &ge; 10), aborting from <strong>CAMPAIGN</strong>, or triggering <strong>TRAUMA_EVAC (1 HP)</strong> from the Signal Lost defeat screen awards <strong>0 rewards</strong>, logs the event in your Chronicle, and restarts a fresh Phase 1 One-Shot for the <em>same</em> Act (Trauma Evac stabilizes downed 0 HP operatives at 1 HP so you are never soft-locked).</li>
+                <li><strong>Full Rest Between One-Shots &amp; Campaigns:</strong> Completing Phase 5 of any One-Shot or relocating into a new Campaign Chapter automatically restores all conscious operatives to <strong>full HP, Energy, Action Points, and Ability readiness</strong> (any downed 0 HP unit stays offline until revived, with a clear system notice).</li>
+                <li><strong>Inline Multi-Chapter District Relocation:</strong> Finishing Act 5's Phase 5 Epilogue completes the Chapter and appends a distinct gold <strong>Chapter Complete &amp; Relocation</strong> card directly inside your story feed below the epilogue—letting you read your finale unobstructed, then choose a new District and a new Campaign Goal (curated, random, or custom) to launch <strong>Chapter N+1 (Act 1/5)</strong> while keeping all operatives, stats, gear, credits, and your complete Campaign Chronicle.</li>
             </ul>
         </div>
 
@@ -526,7 +681,8 @@
                 <li><strong>Natural 20 (Critical Success):</strong> Triggers maximum narrative outcome, can accelerate story pacing, and deals 1.5&times; critical surge damage in combat!</li>
                 <li><strong>Natural 1 (Critical Failure):</strong> Triggers heavy enemy counterattacks (1.5&times;), security lockouts, or tactical setbacks.</li>
                 <li><strong>Interactive 3D D20 Roll Modal (Combat &amp; Exploration):</strong> Every combat pulse opens the 3D D20 modal. During exploration, routine story moves flow uninterrupted, while high-stakes or high-reward actions (hacking ICE terminals, cracking vaults/caches, stealth infiltration, disarming traps, social persuasion/bribery, and periodic recon checks) automatically open the exact same 3D D20 modal—zero hidden rolls.</li>
-                <li><strong>Neural Rerolls:</strong> Unhappy with a roll before acknowledging it? Spend a Daily Free Tactical Reroll or <code>5 Pulses</code> inside the 3D D20 modal to reroll fate.</li>
+                <li><strong>Unlimited Neural Rerolls:</strong> Unhappy with a roll before acknowledging it? Spend a Free Tactical Reroll (earned via daily baseline or OPS) or <code>1 Pulse</code> inside the 3D D20 modal to reroll fate&mdash;and keep rerolling as many times as needed while you have Free Rerolls or Pulses available.</li>
+                <li><strong>Emergency Stabilization &amp; Nano-Revive:</strong> Heal with a Stim-Pack for free, spend <code>1 Pulse</code> to restore <code>50% Max HP</code> (min <code>5 HP</code>), or revive a downed operative (<code>0 HP</code> &rarr; <code>50% Max HP</code>) using a Free Revive or <code>3 Pulses</code>.</li>
             </ul>
 
             <h3>Player-Facing 15-Turn Tactical Combat &amp; Escape Rules</h3>
@@ -535,19 +691,14 @@
                 <li><strong>Player Hit (Roll 10–20):</strong> You strike the enemy and take <strong>0 counterattack damage</strong>. Base damage scales to your squad's HP pool (<code>max(2, round(2 &times; SquadHP / 15))</code>, or <code>1.5&times;</code> on a Natural 20), pacing Climax Bosses to ~15 pulses across any party size.</li>
                 <li><strong>Enemy Counterattack (Roll 1–9):</strong> A living enemy counterattacks while taking <strong>0 damage</strong>. Climax Bosses deal <code>~2 &times; SquadHP / 15</code> (<code>1.5&times;</code> on Natural 1); Phase 3 Complication Minions deal lighter skirmish pressure (<code>0.3&times;</code> Boss damage).</li>
                 <li><strong>Permanent Kills (Authoritative Combat Lock):</strong> Combat mechanics resolve before the AI GM narrates. Once an enemy hits <code>0 HP</code> (marked <code>☠️DEAD</code>), they are permanently eliminated—they can never counterattack, retaliate, or resurrect.</li>
-                <li><strong>Boss HP Scaling:</strong> Boss HP = <code>max(18, round(1.2 &times; SquadSize &times; AvgHP))</code> (e.g. 36 HP for three 10-HP operatives).</li>
-                <li><strong>Tactical Escape &amp; Evasion (Roll &ge; 10):</strong> Escaping Phase 3 Minions disengages mini-combat without rewards and continues Phase 3 scouting. Escaping a Phase 4 Climax Boss aborts the contract under fire and transitions directly to Phase 5 Exfiltration.</li>
+                <li><strong>Boss HP Scaling:</strong> Normal Act 1&ndash;4 Climax Boss HP = <code>max(18, round(1.2 &times; SquadSize &times; AvgHP))</code>; Act 5 Campaign Finale Boss HP = <code>max(24, round(1.35 &times; SquadSize &times; AvgHP))</code>.</li>
+                <li><strong>Tactical Escape &amp; Evasion (Roll &ge; 10):</strong> Escaping Phase 3 Minions disengages mini-combat without rewards and continues Phase 3 scouting. Retreating from a Phase 4 Boss awards 0 rewards, keeps the current Act incomplete, logs the retreat in your Chronicle, and restarts a fresh Phase 1 One-Shot for the same Act.</li>
                 <li><strong>1 Pulse = 1 Round:</strong> Every pulse spent in combat advances the engagement counter by 1 Round (<code>R1</code>, <code>R2</code>, ..., <code>R15</code>).</li>
             </ul>
 
-            <h3>75-Pulse One-Shot Mission Arc Timeline</h3>
-            <ul>
-                <li><strong>Phase 1: The Hook (Target 3–5 Pulses):</strong> STORY ONLY. High-tension entry and Fixer briefing. Combat is strictly blocked by the server firewall.</li>
-                <li><strong>Phase 2: Introduction &amp; Scouting (Target 8–15 Pulses):</strong> STORY ONLY. Reconnaissance, hacking ICE terminals, scouting ruins, and gathering intel. Combat is strictly blocked.</li>
-                <li><strong>Phase 3: Complication (Target 15–35 Pulses):</strong> STORY &amp; MINI-COMBAT. Social puzzles, hazards, or brief minion skirmishes (~4–6 pulses).</li>
-                <li><strong>Phase 4: The Climax (Target ~15 Pulses, Protected):</strong> THE BIG BOSS BATTLE. High-stakes confrontation with the primary sector boss (~15-pulse player-facing battle math, never cut off mid-fight).</li>
-                <li><strong>Phase 5: Conclusion &amp; Exfiltration (Target 3–5 Pulses):</strong> STORY ONLY. Mission fallout, contract payouts, debrief, and exfiltration. Combat is strictly blocked.</li>
-            </ul>
+            <p style="margin-top: 18px; font-size: 0.9rem; color: #9ca3af;">
+                For the complete 5-Phase turn breakdown, Story-Only Firewall rules, and Boss transition guarantees, see <a href="#sec-02">Section 02: Dynamic Narrative Waves</a> above.
+            </p>
         </div>
 
         <!-- SECTION 4: FLESHSMITH & INVENTORY -->
@@ -567,7 +718,8 @@
                 <li><strong>System Strain & Cyberpsychosis:</strong> Cybernetic implants require System Strain. Raising your <strong>INTEGRITY</strong> expands your strain limit to prevent overload.</li>
                 <li><strong>Shared 50-Slot Cargo Pool:</strong> All scavenged loot and unequipped items are stored in a squad-wide shared 50-slot cargo pool, accessible across all operatives during story missions!</li>
                 <li><strong>5-Tier Item Rarity System:</strong> Gear across the Sprawl is classified into 5 distinct rarity tiers (⚪ <em>Basic</em>, 🔵 <em>Rare</em>, 🟣 <em>Exceptional</em>, 🟡 <em>Legendary</em>, 🔴 <em>Mythic</em>) dictating stat power and credit valuation.</li>
-                <li><strong>Quick Sell & Loot Recycling:</strong> Tap <strong>SELL</strong> on uninstalled cargo items in your <strong>INVENTORY</strong> to recycle unwanted loot for 10% credit yield (minimum 5 CR guarantee).</li>
+                <li><strong>Quick Sell &amp; Loot Recycling:</strong> Tap <strong>SELL</strong> on uninstalled cargo items in your <strong>INVENTORY</strong> to recycle unwanted loot for 10% credit yield (minimum 5 CR guarantee).</li>
+                <li><strong>1-Tap Auto-Equip:</strong> Tap <strong>AUTO_EQUIP</strong> in the Inventory footer to automatically equip your strongest Weapon (by average damage), highest effective Reflex-adjusted Armor, optimal Cyberware within your System Strain limit, best Vehicle, and tactical Utility Belt consumables while keeping quest items safely in cargo.</li>
             </ul>
         </div>
 
@@ -583,6 +735,7 @@
                     <ul>
                         <li><strong>Attribute Upgrades:</strong> Permanently raise POWER, REFLEX, INTEGRITY, or NEURAL scores to boost dice roll modifiers and Max HP.</li>
                         <li><strong>Ability Subroutines:</strong> Level up class-specific abilities to increase damage, range, and reduce cooldown timers.</li>
+                        <li><strong>Smart Auto-Assign &amp; Reset:</strong> Tap <strong>AUTO_ASSIGN</strong> in the points banner to preview an archetype-weighted allocation (favoring your class strengths and even Integrity/Reflex breakpoints), tweak any stat manually or tap <strong>RESET</strong>, and press <strong>CONFIRM</strong> when ready.</li>
                     </ul>
                 </li>
             </ul>
@@ -593,52 +746,115 @@
             <div class="step-number">SECTION 06</div>
             <h2>UI HUD &amp; Menu Directory (Button-By-Button Guide)</h2>
             <ul>
-                <li><strong>MAIN SCREEN NAVIGATION:</strong>
+                <li><strong>MAIN MENU NAVIGATION:</strong>
                     <ul>
-                        <li><strong>STORY Tab:</strong> View active campaigns, launch new operations, relocate sectors, or archive completed missions.</li>
-                        <li><strong>CHARACTERS / CREW Tab:</strong> Access Character Lab to view unit stats (<code>VIEW_UNIT</code>), edit identities (<code>EDIT IDENTITY</code>), use <code>🎲 RANDOMIZE_UNIT_SPECS</code>, or manage templates. Editing names or bio-signatures automatically posts <code>[IDENTITY_BURN]</code> / <code>[SYSTEM_RECALIBRATION]</code> system logs into active campaigns on load!</li>
-                        <li><strong>MARKET Tab:</strong> Open Fleshsmith Marketplace to buy weapons, armor, cyberware, and transport vehicles.</li>
-                        <li><strong>BANK Tab:</strong> Access your Asset Vault summary displaying Neural Pulses, Tactical Rerolls, and Nano-Revives.</li>
-                        <li><strong>SITE Button:</strong> Launches the official Cytory website (<code>https://cytorygame.github.io/</code>) directly in your browser.</li>
-                        <li><strong>TOP 3-DOT MENU (⋮):</strong> Access <strong>SETTINGS / OPTIONS</strong>, <strong>CLOUD BACKUPS</strong>, <strong>SYSTEM MANUAL</strong>, <strong>TRANSMIT FEEDBACK</strong>, and <strong>ABOUT / DISCORD</strong>.</li>
+                        <li><strong>STORY:</strong> View active campaigns, launch new multi-act operations, continue ongoing chapters, or tap <code>REN</code> / <code>ARC</code> beside any story to rename or archive it.</li>
+                        <li><strong>BANK:</strong> Access your Asset Vault showing live Neural Pulses, Free Tactical Rerolls, Free Nano-Revives, optional Rewarded Ad transmissions, and optional Pulse recharge packs.</li>
+                        <li><strong>CREW:</strong> Open the Character Lab to inspect operatives (<code>VIEW_UNIT</code>), edit identities (<code>EDIT IDENTITY</code>), generate instant recruits with <code>🎲 RANDOMIZE_UNIT_SPECS</code>, or manage crew templates. Editing names or bio-signatures automatically posts <code>[IDENTITY_BURN]</code> / <code>[SYSTEM_RECALIBRATION]</code> logs into active campaigns on load.</li>
+                        <li><strong>OPS:</strong> Track and claim Daily, Weekly, and Monthly Fixer Directives (displays a live green badge on the Main Menu whenever rewards are ready to claim).</li>
+                        <li><strong>VAULT:</strong> Browse Cold Storage archives of completed or shelved campaigns to view logs, rename, restore, purge, or export them anytime.</li>
+                        <li><strong>REPORT:</strong> Send bug reports, feature suggestions, or support inquiries directly to the Cytory team.</li>
+                        <li><strong>BACKUPS:</strong> Manage Google Drive App Data cloud backups (5 snapshot slots) and Google Docs story exports.</li>
+                        <li><strong>SITE:</strong> Opens the official Cytory website &amp; Player Handbook (<code>https://cytorygame.github.io/</code>) and community links.</li>
+                        <li><strong>RATE &amp; LOGOUT:</strong> Rate Cytory on the store or switch/sign out of your linked account safely.</li>
+                        <li><strong>TOP 3-DOT MENU (⋮):</strong> Quick access to <strong>OPTIONS / SETTINGS</strong> (themes, text size, audio), <strong>SYSTEM MANUAL</strong>, and <strong>CLOUD BACKUPS</strong>.</li>
                     </ul>
                 </li>
                 <li><strong>IN-STORY TERMINAL BUTTONS:</strong>
                     <ul>
-                        <li><strong>CHARACTER PORTRAIT / CARD:</strong> Tap your squad leader's top-left portrait to inspect live HP, Energy, System Strain, AC, and attribute stats.</li>
-                        <li><strong><code>ROSTER [1P]</code> (Squad Deployment):</strong> Located inside the Character Sheet under <code>ACTIVE_CREW:</code>. For 1 Neural Pulse (1 P), swap up to 10 active squad members in or out of your campaign in ordered turn sequence (<code>#1</code>, <code>#2</code>, <code>#3</code>...) while the AI GM dynamically narrates their backstory transitions!</li>
-                        <li><strong>INVENTORY Button:</strong> Opens the live loadout overlay to equip weapons, equip armor, or quick-sell loot (<code>SELL [XX CR]</code>) during a story session.</li>
-                        <li><strong>QUICK ACTIONS:</strong> Tap pre-generated contextual action buttons (e.g., <em>Look Around</em>, <em>Assess Threat</em>, <em>Hack Terminal</em>, <em>Rest</em>) for fast 1-tap responses.</li>
-                        <li><strong>ABILITIES Bar:</strong> Trigger class-specific active subroutines (<em>Titan Slam</em>, <em>Tactical Scan</em>, <em>Blade Vortex</em>, <em>Shield Overload</em>).</li>
-                        <li><strong>COMBAT HUD:</strong> Displays active initiative turn order, enemy HP status (including <code>☠️DEAD</code> eliminated tags), and combat log during tactical encounters.</li>
-                        <li><strong>PAUSE / MENU:</strong> Return to the Main Menu or open settings while preserving current campaign state.</li>
+                        <li><strong>CHARACTER PORTRAIT / CARD:</strong> Tap your operative's top-left portrait to inspect live HP, Energy, System Strain, AC, attribute tooltips, and open <strong>NEURAL TUNING</strong>.</li>
+                        <li><strong><code>ROSTER [1P]</code> (Squad Deployment):</strong> Located inside the Character Sheet under <code>ACTIVE_CREW:</code>. For <code>1 Pulse</code>, swap up to 10 active squad members in or out of your campaign in ordered turn sequence (<code>#1</code>, <code>#2</code>, <code>#3</code>...) while the AI GM narrates their arrival or departure.</li>
+                        <li><strong>CAMPAIGN (Chronicle &amp; Act Tracker):</strong> Opens your 5-Act Campaign Progress bar, current Phase &amp; next Boss payout preview, <strong>Abort One-Shot</strong> control, permanent World Impacts, and the complete reverse-chronological <strong>Campaign Chronicle</strong> of every cleared Act, defeated Boss, loot earned, retreat, and district relocation.</li>
+                        <li><strong>INVENTORY:</strong> Opens the live loadout overlay to inspect gear, tap <strong>AUTO_EQUIP</strong>, swap slots manually, install cyberware for free, or quick-sell unwanted cargo (<code>SELL [XX CR]</code>).</li>
+                        <li><strong>FLESHSMITH (In-Campaign Market):</strong> Spend in-story Credits on weapons, armor, cyberware, vehicles, and consumables, or refresh rotating stock for <code>1 Pulse</code>.</li>
+                        <li><strong>QUICK ACTIONS:</strong> Tap pre-generated contextual action buttons (e.g., <em>Look Around</em>, <em>Assess Threat</em>, <em>Hack Terminal</em>, <em>Rest</em>) for fast 1-tap turns, or type any custom action.</li>
+                        <li><strong>USE_ABILITY Popup Modal:</strong> Opens a dedicated centered modal popup (matching the 3D D20 roll modal) to select a class subroutine (<em>Titan Slam</em>, <em>Blade Vortex</em>, <em>Neural Override</em>, etc.) and enter optional execution details without cluttering the chat feed.</li>
+                        <li><strong>COMBAT HUD:</strong> Displays active initiative turn order, target intel, enemy HP status (including permanent <code>☠️DEAD</code> tags), and combat log during tactical encounters.</li>
+                        <li><strong>PAUSE / MENU:</strong> Return to the Main Menu or open settings while automatically preserving your campaign state locally.</li>
                     </ul>
                 </li>
             </ul>
         </div>
 
-        <!-- SECTION 7: DAILY / WEEKLY DIRECTIVES MATRIX -->
+        <!-- SECTION 7: DAILY / WEEKLY DIRECTIVES & PULSE ECONOMY -->
         <div class="step-card" id="sec-07">
             <div class="step-number">SECTION 07</div>
-            <h2>Daily, Weekly &amp; Monthly Directives Matrix</h2>
-            <p>Access the <strong>OPS</strong> tab daily to complete operational directives and claim high-value gameplay rewards:</p>
+            <h2>Directives Matrix &amp; Neural Pulse Economy</h2>
+            <p>Access the <strong>OPS</strong> tab from the Main Menu to complete Fixer Directives and claim rewards. Every bonus tier is 100% achievable through core gameplay&mdash;rewarded ads are strictly optional, and earned Neural Pulses sync permanently to your account:</p>
             <ul>
-                <li><strong>Daily Task 1 (UPLINK_STABILIZE):</strong> Watch 3 Rewarded Transmissions (Ads) &rarr; <strong>1 Free Tactical Reroll</strong></li>
-                <li><strong>Daily Task 2 (TACTICAL_ENGAGEMENT):</strong> Perform 3 D20 Roll Checks in any campaign &rarr; <strong>1 Free Tactical Reroll</strong></li>
-                <li><strong>Daily Completion Bonus:</strong> Complete both Daily Tasks &rarr; <strong>+2 Free Pulses</strong></li>
-                <li><strong>Weekly Directive (SPRAWL_VETERAN):</strong> Complete 10 Daily Tasks this week &rarr; <strong>1 Free Weekly Nano-Revive</strong></li>
-                <li><strong>Monthly Directive (NEURAL_LEGEND):</strong> Complete 3 Weekly Directives this month &rarr; <strong>+20 Free Pulses</strong></li>
+                <li><strong>Daily &mdash; NEURAL TRANSMISSIONS:</strong> Transmit 5 story or combat actions in any campaign &rarr; <strong>1 Free Tactical Reroll</strong></li>
+                <li><strong>Daily &mdash; TACTICAL ENGAGEMENT:</strong> Perform 3 D20 Roll Checks in any campaign &rarr; <strong>1 Free Tactical Reroll</strong></li>
+                <li><strong>Daily &mdash; UPLINK STABILIZE (Optional):</strong> Watch 2 Rewarded Transmissions (Ads) &rarr; <strong>1 Free Tactical Reroll</strong></li>
+                <li><strong>Daily Completion Bonus (DAILY DIRECTIVE BONUS):</strong> Complete any 2 Daily Directives today &rarr; <strong>+2 Neural Pulses</strong> (server-synced)</li>
+                <li><strong>Weekly &mdash; SPRAWL VETERAN:</strong> Claim 10 Daily Directives this week &rarr; <strong>1 Free Nano-Revive</strong></li>
+                <li><strong>Weekly &mdash; BOSS SLAYER:</strong> Defeat 1 Act Boss (clear an Act) this week &rarr; <strong>1 Free Nano-Revive</strong></li>
+                <li><strong>Monthly &mdash; NEURAL LEGEND:</strong> Claim 3 Weekly Directives this month &rarr; <strong>+20 Neural Pulses</strong> (server-synced)</li>
             </ul>
+
+            <h3>Neural Pulse Economy Quick-Reference</h3>
+            <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Action / Feature</th>
+                        <th>Cost / Reward</th>
+                        <th>Notes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Starter Bonus &amp; Daily Login</strong></td>
+                        <td><strong>+50 Pulses</strong> once / <strong>+4 Pulses</strong> daily</td>
+                        <td>Daily login resets at 00:00 UTC; also grants at least 1 Free Tactical Reroll daily.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Optional Rewarded Ads (BANK)</strong></td>
+                        <td><strong>+4 Pulses</strong> per ad (max 5/day)</td>
+                        <td>100% optional; grants a <code>+2 Pulse</code> fallback if an ad network times out.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Story / Combat Action</strong></td>
+                        <td><code>1 Pulse</code></td>
+                        <td>Automatically refunded (+1 Pulse &amp; +1 AP) if an AI/server outage prevents turn resolution.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neural Reroll (Unlimited)</strong></td>
+                        <td><code>1 Pulse</code> (or 1 Free Reroll)</td>
+                        <td>Reroll any active D20 check as many times as needed before acknowledging.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Fleshsmith Stock Refresh / Roster Swap</strong></td>
+                        <td><code>1 Pulse</code></td>
+                        <td>Rotate market stock or swap up to 10 crew members into your active campaign.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Emergency Field Heal</strong></td>
+                        <td><strong>Free</strong> (Stim-Pack) or <code>1 Pulse</code></td>
+                        <td>Restores <code>50% Max HP</code> (min <code>5 HP</code>) to conscious injured operatives.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nano-Revive (0 HP Operative)</strong></td>
+                        <td><code>3 Pulses</code> (or 1 Free Revive)</td>
+                        <td>Revives a downed <code>0 HP</code> operative back to <code>50% Max HP</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cyberware Install, Auto-Equip, Tuning &amp; Backups</strong></td>
+                        <td><strong>FREE (0 Pulses)</strong></td>
+                        <td>Equipping, installing cyberware, Auto-Equip, Neural Tuning, Google Drive backups, and Docs exports never cost Pulses.</td>
+                    </tr>
+                </tbody>
+            </table>
+            </div>
         </div>
 
         <!-- SECTION 8: SAVES & CLOUD SYNC -->
         <div class="step-card" id="sec-08">
             <div class="step-number">SECTION 08</div>
-            <h2>Saves, Cold Storage & Google Docs Export</h2>
+            <h2>Saves, Cold Storage &amp; Google Docs Export</h2>
             <ul>
                 <li><strong>Local Sovereignty:</strong> All session logs and character templates save automatically to your device's local storage for fast, offline-capable play.</li>
-                <li><strong>Cold Storage Archiving:</strong> Archive inactive campaigns to Cold Storage to keep your active story list clean without losing progress.</li>
-                <li><strong>Google Drive Cloud Sync:</strong> Go to the <strong>OPTIONS</strong> screen anytime to back up campaign snapshots to 1 of 5 Google Drive slots or restore save files across devices.</li>
+                <li><strong>Cold Storage Archiving (VAULT):</strong> Archive completed or inactive campaigns to Cold Storage to keep your active story list clean without losing progress.</li>
+                <li><strong>Google Drive Cloud Sync (BACKUPS):</strong> Back up campaign snapshots to 1 of 5 personal Google Drive App Data slots or restore save files across devices&mdash;even if the Cytory game server is offline.</li>
                 <li><strong>Google Docs Story Archive:</strong> Compile full campaign narration, choices, and combat logs directly into an editable Google Doc in your Google Drive.</li>
             </ul>
         </div>
@@ -647,9 +863,9 @@
         <div class="roadmap-box" id="sec-roadmap">
             <h3>🔮 FUTURE TRANSMISSIONS: UPCOMING FEATURES &amp; ROADMAP</h3>
             <ul>
+                <li><strong>Apple iOS &amp; iPadOS Expansion:</strong> Native iPhone and iPad support with full cross-device parity and App Store release.</li>
                 <li><strong>Faction Standing &amp; Bounty Contracts:</strong> Dynamic corporate/syndicate reputation tiers and high-value Sprawl bounty targets.</li>
                 <li><strong>Expanded Squad Tactics:</strong> Multi-unit combo abilities, specialized tactical formations, and vehicle-based road warfare.</li>
-                <li><strong>Enhanced Campaign Chronicles:</strong> Richer multi-wave story arcs and cross-mission persistent NPC relationships.</li>
             </ul>
         </div>
 
