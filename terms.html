@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cytory | Terms of Service &amp; End User License Agreement</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- Open Graph & Social Media Previews -->
+    <meta property="og:title" content="Cytory | Terms of Service &amp; EULA">
+    <meta property="og:description" content="Official Cytory Terms of Service and End User License Agreement governing use of the Cytory Cyberpunk RPG app, AI Game Master, and related services.">
+    <meta property="og:image" content="https://cytorygame.github.io/icon.png">
+    <meta property="og:url" content="https://cytorygame.github.io/terms.html">
+    <meta property="og:type" content="article">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Cytory | Terms of Service V1.27">
+    <meta name="twitter:description" content="Terms of Service and End User License Agreement for Cytory Cyberpunk RPG.">
+    <meta name="twitter:image" content="https://cytorygame.github.io/icon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00f3ff;
+            --neon-pink: #ff00ff;
+            --neon-amber: #fde68a;
+            --dark-bg: #050505;
+            --card-bg: rgba(20, 20, 25, 0.85);
+            --grid-color: rgba(0, 243, 255, 0.05);
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #e5e7eb;
+            font-family: 'Roboto Mono', monospace;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-image: linear-gradient(var(--grid-color) 1px, transparent 1px),
+                              linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(0, 243, 255, 0.3);
+            background: rgba(5, 5, 5, 0.95);
+        }
+
+        .nav-logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-logo img {
+            width: 32px;
+            height: 32px;
+            border-radius: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #9ca3af;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-pink);
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            border-bottom: 2px solid var(--neon-blue);
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            text-transform: uppercase;
+            letter-spacing: clamp(2px, 1.2vw, 6px);
+            margin: 0;
+            color: var(--neon-blue);
+            text-shadow: 0 0 15px var(--neon-blue);
+        }
+
+        .subtitle {
+            font-size: clamp(0.85rem, 2.4vw, 1.1rem);
+            margin-top: 15px;
+            letter-spacing: 2px;
+            color: var(--neon-pink);
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-left: 4px solid var(--neon-blue);
+            padding: 30px;
+            margin-bottom: 35px;
+            border-radius: 6px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .step-number {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--neon-pink);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-blue);
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 18px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--neon-amber);
+            font-size: 1.15rem;
+            margin-top: 22px;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        p {
+            line-height: 1.75;
+        }
+
+        ul {
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        li strong {
+            color: var(--neon-amber);
+        }
+
+        .highlight-box {
+            background: rgba(0, 243, 255, 0.05);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            border-left: 4px solid var(--neon-blue);
+            padding: 20px;
+            margin-top: 35px;
+            border-radius: 6px;
+        }
+
+        .highlight-box h3 {
+            color: var(--neon-blue);
+            margin-top: 0;
+        }
+
+        .cta-container {
+            text-align: center;
+            margin: 50px 0 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 25px;
+            border: 2px solid var(--neon-blue);
+            color: var(--neon-blue);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            background: transparent;
+            border-radius: 4px;
+            font-size: 0.85rem;
+        }
+
+        .cta-button:hover {
+            background: var(--neon-blue);
+            color: var(--dark-bg);
+            box-shadow: 0 0 20px var(--neon-blue);
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.8rem;
+            color: #777;
+            border-top: 1px solid #222;
+        }
+
+        a {
+            color: var(--neon-blue);
+            text-decoration: none;
+        }
+
+        a:hover {
+            color: var(--neon-pink);
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 16px 20px;
+                justify-content: center;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            header {
+                padding: 36px 16px 24px;
+            }
+            .container {
+                margin: 20px auto 30px;
+                padding: 0 16px;
+            }
+            .step-card {
+                padding: 20px 18px;
+                margin-bottom: 24px;
+            }
+            h2 {
+                font-size: 1.25rem;
+                letter-spacing: 1px;
+            }
+            h3 {
+                font-size: 1.05rem;
+            }
+            .cta-button {
+                padding: 12px 20px;
+                font-size: 0.82rem;
+            }
+            footer {
+                padding: 28px 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="nav-logo">
+            <img src="icon.png" alt="Cytory Icon"> CYTORY
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="handbook.html">Player Handbook</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html" style="color: var(--neon-blue); font-weight: bold;">Terms of Service</a>
+            <a href="https://discord.gg/2rZF5uuzc" target="_blank">Discord</a>
+            <a href="https://www.facebook.com/groups/1589891669272849" target="_blank">Facebook</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>TERMS OF SERVICE</h1>
+        <p class="subtitle">TERMS OF SERVICE &amp; END USER LICENSE AGREEMENT (EULA) // EFFECTIVE DECEMBER 2026</p>
+    </header>
+
+    <div class="container">
+
+        <!-- SECTION 01: ACCEPTANCE & ELIGIBILITY -->
+        <div class="step-card">
+            <div class="step-number">SECTION 01</div>
+            <h2>Acceptance, License &amp; Eligibility</h2>
+            <p>These Terms of Service (&ldquo;Terms&rdquo;) and End User License Agreement (&ldquo;Agreement&rdquo;) form a legally binding agreement between you (&ldquo;User&rdquo;) and <strong>Cytory LLC</strong> (&ldquo;Cytory,&rdquo; &ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;) governing your download, installation, access to, and use of the Cytory game client, website, servers, applications, artificial intelligence systems, Discord communities, and related services (collectively, the &ldquo;Services&rdquo; or the &ldquo;Game&rdquo;).</p>
+            <p>By creating an account, downloading, installing, accessing, or using Cytory, you agree to be bound by these Terms.</p>
+            <ul>
+                <li><strong>Eligibility:</strong> You must meet the minimum age required by the laws of your jurisdiction to use the Services. If you are under the age of majority, your parent or legal guardian must consent to these Terms.</li>
+                <li><strong>Limited License Grant:</strong> Subject to your compliance with these Terms, Cytory grants you a limited, non-exclusive, non-transferable, revocable license to install and use the Game solely for your personal, non-commercial entertainment purposes. No ownership rights are transferred to you.</li>
+                <li><strong>Account Security:</strong> You are responsible for maintaining the confidentiality of your account credentials and for all activity occurring under your account. You may not share, sell, or transfer accounts, impersonate another person, or access another user's account without authorization.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 02: AI SYSTEMS & DYNAMIC GAME WORLD -->
+        <div class="step-card">
+            <div class="step-number">SECTION 02</div>
+            <h2>Artificial Intelligence &amp; Dynamic World</h2>
+            <p>Cytory utilizes artificial intelligence to power its Game Master, characters, companions, factions, procedural storytelling, and optional portrait generation.</p>
+            <ul>
+                <li><strong>Fictional Entertainment Only:</strong> AI responses are automatically generated and may produce fictional, inaccurate, incomplete, contradictory, or misleading information. AI characters may intentionally deceive, manipulate, exaggerate, or act according to their fictional goals.</li>
+                <li><strong>No Professional Advice:</strong> Nothing generated by the Game constitutes legal, medical, mental health, financial, investment, engineering, or other professional advice. You agree not to rely upon AI-generated content when making real-world decisions and remain solely responsible for your actions outside the Game.</li>
+                <li><strong>Evolving Systems &amp; Moderation:</strong> Game mechanics, AI models, balancing, economies, and features may evolve automatically without prior notice. Cytory reserves the right to filter, modify, restrict, or block inputs or AI-generated outputs to maintain service integrity, protect players, and comply with applicable law.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 03: PURCHASES & VIRTUAL GOODS -->
+        <div class="step-card">
+            <div class="step-number">SECTION 03</div>
+            <h2>Purchases &amp; Virtual Goods</h2>
+            <ul>
+                <li><strong>Licensed Digital Goods:</strong> All virtual currencies (including Neural Pulses), digital items, portraits, characters, cosmetics, and in-app features are licensed, not sold. They have no real-world monetary value and cannot be exchanged for real money unless expressly required by applicable law.</li>
+                <li><strong>Platform Billing:</strong> In-app purchases are processed through Google Play (or applicable platform stores) and are subject to that store's billing and refund policies, as well as any statutory consumer rights applicable in your jurisdiction.</li>
+                <li><strong>Rebalancing &amp; Updates:</strong> Cytory may modify, rebalance, update, or discontinue virtual items, features, or online services as the Game evolves.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 04: COMMUNITY STANDARDS & CONDUCT -->
+        <div class="step-card">
+            <div class="step-number">SECTION 04</div>
+            <h2>User Conduct &amp; Community Standards</h2>
+            <p>Players are expected to contribute to a respectful and lawful community. You agree not to:</p>
+            <ul>
+                <li>Harass, threaten, intimidate, or engage in hate speech or unlawful discrimination against other users.</li>
+                <li>Cheat, exploit bugs, modify or reverse engineer the client, circumvent security measures, or use unauthorized automation or bots.</li>
+                <li>Attempt unauthorized access to Cytory servers or accounts, distribute malware, or use the Services for fraud, scams, or unlawful purposes.</li>
+                <li>Sell, trade, or transfer accounts or virtual property without written authorization from Cytory.</li>
+            </ul>
+            <p>Cytory may investigate violations and issue warnings, remove content, suspend accounts, or permanently terminate access where reasonably necessary to protect the Services and community. Upon termination, your license immediately ends.</p>
+        </div>
+
+        <!-- SECTION 05: INTELLECTUAL PROPERTY, USER CONTENT & PRIVACY -->
+        <div class="step-card">
+            <div class="step-number">SECTION 05</div>
+            <h2>Intellectual Property, User Content &amp; Privacy</h2>
+            <ul>
+                <li><strong>Cytory Ownership:</strong> Cytory, including all artwork, software, source code, AI systems, audio, game mechanics, trademarks, logos, and intellectual property, is owned exclusively by Cytory LLC or its licensors. Nothing in these Terms transfers ownership of any intellectual property to you.</li>
+                <li><strong>User-Generated Content:</strong> You retain ownership of original content you create. By submitting prompts, character details, feedback, or other content through the Services, you grant Cytory a worldwide, non-exclusive, perpetual, royalty-free license to host, process, reproduce, modify, and display such content as necessary to operate, moderate, and improve the Services.</li>
+                <li><strong>Privacy &amp; Data Processing:</strong> Collection and processing of personal information and AI interaction data is governed by the <a href="privacy.html">Cytory Privacy Policy</a>. Local campaign saves remain on your device or your personal Google Drive when you choose to back them up.</li>
+            </ul>
+        </div>
+
+        <!-- SECTION 06: WARRANTIES, LIABILITY & LEGAL -->
+        <div class="step-card">
+            <div class="step-number">SECTION 06</div>
+            <h2>Disclaimers, Liability &amp; Governing Law</h2>
+            <ul>
+                <li><strong>Service Availability &amp; Disclaimer of Warranties:</strong> The Services and any experimental/beta features are provided &ldquo;AS IS&rdquo; and &ldquo;AS AVAILABLE.&rdquo; To the maximum extent permitted by applicable law, Cytory disclaims all express or implied warranties, including merchantability, fitness for a particular purpose, non-infringement, continuous availability, or error-free operation.</li>
+                <li><strong>Limitation of Liability:</strong> To the maximum extent permitted by applicable law, Cytory LLC shall not be liable for any indirect, incidental, special, consequential, exemplary, or punitive damages, including lost data or lost profits. To the extent permitted by law, our total liability shall not exceed the amount paid by you for the Game during the twelve (12) months preceding the claim, or $100 USD if no purchase was made. Nothing in these Terms limits mandatory consumer rights that cannot be waived under applicable law (including in the EEA or UK).</li>
+                <li><strong>Indemnification:</strong> You agree to defend, indemnify, and hold harmless Cytory LLC, its developers, contractors, licensors, and affiliates from claims arising from your misuse of the Game, your violation of these Terms or applicable law, or content you submit.</li>
+                <li><strong>Dispute Resolution &amp; Governing Law:</strong> The parties agree to make a good-faith effort to resolve disputes informally first. Subject to mandatory local consumer protection laws, these Terms are governed by the laws of the State of Colorado, USA, without regard to conflict-of-law principles, and disputes shall be resolved in the state or federal courts located within Colorado unless otherwise required by law.</li>
+                <li><strong>Severability &amp; Changes:</strong> If any provision is held unenforceable, the remaining provisions remain in full force. We may update these Terms periodically and will communicate material changes with reasonable notice; continued use after updates take effect constitutes acceptance.</li>
+            </ul>
+        </div>
+
+        <!-- CONTACT -->
+        <div class="highlight-box">
+            <h3>⚡ CONTACT &amp; LEGAL ENQUIRIES</h3>
+            <p>Questions regarding these Terms of Service or the Cytory EULA may be directed to <strong>Cytory LLC</strong> at <a href="mailto:support@neural-link.net">support@neural-link.net</a> or via <a href="https://cytorygame.github.io">https://cytorygame.github.io</a>.</p>
+        </div>
+
+        <div class="cta-container">
+            <a href="https://play.google.com/store/apps/details?id=com.cytory.cytorygame" class="cta-button" target="_blank" style="background: var(--neon-blue); color: var(--dark-bg); font-weight: bold;">▶ Download on Google Play</a>
+            <a href="index.html" class="cta-button">Main Frame</a>
+            <a href="privacy.html" class="cta-button">Privacy Policy</a>
+            <a href="handbook.html" class="cta-button">Player Handbook</a>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 CYTORY NEURAL SYSTEMS. ALL RIGHTS RESERVED. // <a href="privacy.html">Privacy Policy</a> // <a href="terms.html">Terms of Service</a> // SYSTEM VERSION 1.27 (BUILD 27) // LAST UPDATED: DECEMBER 2026
+    </footer>
+
+</body>
+</html>

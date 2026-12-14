@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cytory | Official Player Handbook &amp; Cyberpunk Rulebook V1.26</title>
+    <title>Cytory | Official Player Handbook &amp; Cyberpunk Rulebook V1.27</title>
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="icon.png">
 
     <!-- Open Graph & Social Media Previews -->
-    <meta property="og:title" content="Cytory | Official Player Handbook &amp; Rulebook V1.26">
+    <meta property="og:title" content="Cytory | Official Player Handbook &amp; Rulebook V1.27">
     <meta property="og:description" content="Complete starter manual, character archetypes, d20 combat math, narrative waves, and operational guide for Cytory Cyberpunk RPG.">
     <meta property="og:image" content="https://cytorygame.github.io/icon.png">
     <meta property="og:url" content="https://cytorygame.github.io/handbook.html">
@@ -17,7 +17,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cytory | Player Handbook V1.26">
+    <meta name="twitter:title" content="Cytory | Player Handbook V1.27">
     <meta name="twitter:description" content="Complete starter manual & rules guide for Cytory Cyberpunk RPG.">
     <meta name="twitter:image" content="https://cytorygame.github.io/icon.png">
 
@@ -402,6 +402,7 @@
             <a href="index.html">Home</a>
             <a href="handbook.html" style="color: var(--neon-blue); font-weight: bold;">Player Handbook</a>
             <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Terms of Service</a>
             <a href="https://discord.gg/2rZF5uuzc" target="_blank">Discord</a>
             <a href="https://www.facebook.com/groups/1589891669272849" target="_blank">Facebook</a>
         </div>
@@ -409,7 +410,7 @@
 
     <header>
         <h1>PLAYER HANDBOOK</h1>
-        <p class="subtitle">COMPLETE STARTER MANUAL &amp; CYBERPUNK RULEBOOK V1.26</p>
+        <p class="subtitle">COMPLETE STARTER MANUAL &amp; CYBERPUNK RULEBOOK V1.27</p>
     </header>
 
     <!-- QUICK JUMP TABLE OF CONTENTS -->
@@ -674,22 +675,30 @@
                 <li><strong>INFLUENCE (INF):</strong> Bribing, coercing, deceiving, and negotiating with corporate executives or fixers.</li>
             </ul>
 
-            <h3>Modifier Formula</h3>
+            <h3>Modifier Formula &amp; Unified Scaled D20 System (25%/75% Tension Bands)</h3>
             <p>Your modifier is calculated directly from your point-buy attribute score:</p>
             <p style="color: var(--neon-amber); font-weight: bold;">Attribute Modifier = floor(Point-Buy Score / 2)</p>
             <ul>
-                <li><strong>Natural 20 (Critical Success):</strong> Triggers maximum narrative outcome, can accelerate story pacing, and deals 1.5&times; critical surge damage in combat!</li>
-                <li><strong>Natural 1 (Critical Failure):</strong> Triggers heavy enemy counterattacks (1.5&times;), security lockouts, or tactical setbacks.</li>
-                <li><strong>Interactive 3D D20 Roll Modal (Combat &amp; Exploration):</strong> Every combat pulse opens the 3D D20 modal. During exploration, routine story moves flow uninterrupted, while high-stakes or high-reward actions (hacking ICE terminals, cracking vaults/caches, stealth infiltration, disarming traps, social persuasion/bribery, and periodic recon checks) automatically open the exact same 3D D20 modal—zero hidden rolls.</li>
-                <li><strong>Unlimited Neural Rerolls:</strong> Unhappy with a roll before acknowledging it? Spend a Free Tactical Reroll (earned via daily baseline or OPS) or <code>1 Pulse</code> inside the 3D D20 modal to reroll fate&mdash;and keep rerolling as many times as needed while you have Free Rerolls or Pulses available.</li>
-                <li><strong>Emergency Stabilization &amp; Nano-Revive:</strong> Heal with a Stim-Pack for free, spend <code>1 Pulse</code> to restore <code>50% Max HP</code> (min <code>5 HP</code>), or revive a downed operative (<code>0 HP</code> &rarr; <code>50% Max HP</code>) using a Free Revive or <code>3 Pulses</code>.</li>
+                <li><strong>Scaled Exploration Target DC:</strong> Exploration skill checks scale with Campaign Chapter, Act, and Operative Tuning Rank: <code>DC = max(10 + (Act &minus; 1) + 2 &times; (Chapter &minus; 1), 10 + 2 &times; (TuningRank &minus; 1))</code>. Early Chapter 1 Act 1 checks start at <code>DC 10</code> and rise steadily so specialized operatives always outperform untrained stats.</li>
+                <li><strong>25%/75% Natural Tension Bands (Risk &amp; Reward Forever):</strong> Every combat attack and exploration check uses 5 clean raw-die bands so stats always matter without high-rank builds ever becoming unlosable or extreme bosses becoming unbeatable:
+                    <ul>
+                        <li><strong>Natural 1 (5%):</strong> Always <strong>Critical Failure</strong> (heavy <code>1.5&times;</code> enemy counterattack or severe tactical setback).</li>
+                        <li><strong>Raw 2&ndash;5 (20%):</strong> Always <strong>Failure</strong> (guarantees a <strong>25% minimum failure floor</strong> regardless of modifier).</li>
+                        <li><strong>Raw 6&ndash;15 (50%):</strong> <strong>Scaled Zone</strong> &mdash; succeeds when <code>d20 + Modifier &ge; Target DC / AC</code> (every <code>+1</code> modifier swings odds by <code>+5%</code> across this band).</li>
+                        <li><strong>Raw 16&ndash;19 (20%):</strong> Always <strong>Success</strong> (guarantees a <strong>25% minimum success chance</strong> even against extreme bosses or DCs).</li>
+                        <li><strong>Natural 20 (5%):</strong> Always <strong>Critical Success</strong> (maximum narrative payoff and <code>1.5&times;</code> critical surge damage in combat).</li>
+                    </ul>
+                </li>
+                <li><strong>Interactive 3D D20 Roll Modal (<code>NEURAL_ROLL</code>):</strong> Every combat pulse and high-stakes exploration action (hacking ICE terminals, cracking vaults/caches, stealth infiltration, disarming traps, persuasion/bribery, and periodic recon checks) opens the same 3D D20 modal showing your live modifier, <code>TARGET AC</code> / <code>TARGET DC</code>, and clamped raw-die ranges&mdash;zero hidden rolls. Server-triggered exploration checks cannot be aborted, combat rolls lock out <code>ABORT</code> once rolled, and closing mid-roll resumes right back on your sealed die result when you reopen the campaign.</li>
+                <li><strong>Unlimited Neural Rerolls:</strong> Unhappy with a roll before acknowledging it? Spend a Free Tactical Reroll (earned via daily baseline or OPS) or <code>1 &#x20B1;</code> inside the 3D D20 modal to reroll fate&mdash;and keep rerolling as many times as needed while you have Free Rerolls or Pulses available.</li>
+                <li><strong>Emergency Stabilization &amp; Nano-Revive:</strong> Heal with a Stim-Pack for free, spend <code>1 &#x20B1;</code> to restore <code>50% Max HP</code> (min <code>5 HP</code>), or revive a downed operative (<code>0 HP</code> &rarr; <code>50% Max HP</code>) using a Free Revive or <code>3 &#x20B1;</code>.</li>
             </ul>
 
             <h3>Player-Facing 15-Turn Tactical Combat &amp; Escape Rules</h3>
             <ul>
-                <li><strong>Single Player-Facing Roll per Pulse:</strong> Every combat pulse resolves from your single D20 roll—either <em>you</em> deal damage or a <em>living enemy</em> counterattacks, never both in the same turn.</li>
-                <li><strong>Player Hit (Roll 10–20):</strong> You strike the enemy and take <strong>0 counterattack damage</strong>. Base damage scales to your squad's HP pool (<code>max(2, round(2 &times; SquadHP / 15))</code>, or <code>1.5&times;</code> on a Natural 20), pacing Climax Bosses to ~15 pulses across any party size.</li>
-                <li><strong>Enemy Counterattack (Roll 1–9):</strong> A living enemy counterattacks while taking <strong>0 damage</strong>. Climax Bosses deal <code>~2 &times; SquadHP / 15</code> (<code>1.5&times;</code> on Natural 1); Phase 3 Complication Minions deal lighter skirmish pressure (<code>0.3&times;</code> Boss damage).</li>
+                <li><strong>Single Player-Facing Roll per Pulse:</strong> Every combat pulse resolves from your single D20 attack roll (with 25%/75% natural tension bands + <code>d20 + Attack Bonus &ge; Target AC</code> on <code>6&ndash;15</code>)&mdash;either <em>you</em> deal damage or a <em>living enemy</em> counterattacks, never both in the same turn.</li>
+                <li><strong>Player Hit (Raw <code>16&ndash;20</code>, or <code>6&ndash;15</code> with <code>d20 + Attack Bonus &ge; Target AC</code>):</strong> You strike the enemy and take <strong>0 counterattack damage</strong>. Enemy Armor Class (AC) scales by Chapter and enemy tier (Minion &lt; Elite &lt; Boss) within a balanced band around your squad's average Attack Bonus. Base damage scales to your squad's HP pool (<code>max(2, round(2 &times; SquadHP / 15))</code>, or <code>1.5&times;</code> on a Natural 20), pacing Climax Bosses to ~15 pulses across any party size.</li>
+                <li><strong>Enemy Counterattack (Raw <code>1&ndash;5</code>, or <code>6&ndash;15</code> with <code>d20 + Attack Bonus &lt; Target AC</code>):</strong> A living enemy counterattacks while taking <strong>0 damage</strong>. Climax Bosses deal <code>~2 &times; SquadHP / 15</code> (<code>1.5&times;</code> on Natural 1); Phase 3 Complication Minions deal lighter skirmish pressure (<code>0.3&times;</code> Boss damage).</li>
                 <li><strong>Permanent Kills (Authoritative Combat Lock):</strong> Combat mechanics resolve before the AI GM narrates. Once an enemy hits <code>0 HP</code> (marked <code>☠️DEAD</code>), they are permanently eliminated—they can never counterattack, retaliate, or resurrect.</li>
                 <li><strong>Boss HP Scaling:</strong> Normal Act 1&ndash;4 Climax Boss HP = <code>max(18, round(1.2 &times; SquadSize &times; AvgHP))</code>; Act 5 Campaign Finale Boss HP = <code>max(24, round(1.35 &times; SquadSize &times; AvgHP))</code>.</li>
                 <li><strong>Tactical Escape &amp; Evasion (Roll &ge; 10):</strong> Escaping Phase 3 Minions disengages mini-combat without rewards and continues Phase 3 scouting. Retreating from a Phase 4 Boss awards 0 rewards, keeps the current Act incomplete, logs the retreat in your Chronicle, and restarts a fresh Phase 1 One-Shot for the same Act.</li>
@@ -757,19 +766,19 @@
                         <li><strong>BACKUPS:</strong> Manage Google Drive App Data cloud backups (5 snapshot slots) and Google Docs story exports.</li>
                         <li><strong>SITE:</strong> Opens the official Cytory website &amp; Player Handbook (<code>https://cytorygame.github.io/</code>) and community links.</li>
                         <li><strong>RATE &amp; LOGOUT:</strong> Rate Cytory on the store or switch/sign out of your linked account safely.</li>
-                        <li><strong>TOP 3-DOT MENU (⋮):</strong> Quick access to <strong>OPTIONS / SETTINGS</strong> (themes, text size, audio), <strong>SYSTEM MANUAL</strong>, and <strong>CLOUD BACKUPS</strong>.</li>
+                        <li><strong>TOP 3-DOT MENU (⋮):</strong> Quick access to <strong>SYSTEM_OPTIONS</strong> (4 collision-free Color Profiles &mdash; <em>NEON</em>, <em>ASPHALT</em>, <em>HAZARD</em>, <em>OVERDRIVE</em> &mdash; with dual color swatches, Quick Actions toggle, System Audio &amp; volume, terminal text size, and a direct shortcut to <strong>CLOUD_BACKUPS</strong>), <strong>SYSTEM_GUIDE / MANUAL</strong> (with expandable full manual and Online Handbook link from any screen), and <strong>HOME / EXIT</strong>.</li>
                     </ul>
                 </li>
                 <li><strong>IN-STORY TERMINAL BUTTONS:</strong>
                     <ul>
                         <li><strong>CHARACTER PORTRAIT / CARD:</strong> Tap your operative's top-left portrait to inspect live HP, Energy, System Strain, AC, attribute tooltips, and open <strong>NEURAL TUNING</strong>.</li>
-                        <li><strong><code>ROSTER [1P]</code> (Squad Deployment):</strong> Located inside the Character Sheet under <code>ACTIVE_CREW:</code>. For <code>1 Pulse</code>, swap up to 10 active squad members in or out of your campaign in ordered turn sequence (<code>#1</code>, <code>#2</code>, <code>#3</code>...) while the AI GM narrates their arrival or departure.</li>
+                        <li><strong><code>ROSTER [1 &#x20B1;]</code> (Squad Deployment):</strong> Located inside the Character Sheet under <code>ACTIVE_CREW:</code>. For <code>1 &#x20B1;</code>, swap up to 10 active squad members in or out of your campaign in ordered turn sequence (<code>#1</code>, <code>#2</code>, <code>#3</code>...) while the AI GM narrates their arrival or departure.</li>
                         <li><strong>CAMPAIGN (Chronicle &amp; Act Tracker):</strong> Opens your 5-Act Campaign Progress bar, current Phase &amp; next Boss payout preview, <strong>Abort One-Shot</strong> control, permanent World Impacts, and the complete reverse-chronological <strong>Campaign Chronicle</strong> of every cleared Act, defeated Boss, loot earned, retreat, and district relocation.</li>
                         <li><strong>INVENTORY:</strong> Opens the live loadout overlay to inspect gear, tap <strong>AUTO_EQUIP</strong>, swap slots manually, install cyberware for free, or quick-sell unwanted cargo (<code>SELL [XX CR]</code>).</li>
-                        <li><strong>FLESHSMITH (In-Campaign Market):</strong> Spend in-story Credits on weapons, armor, cyberware, vehicles, and consumables, or refresh rotating stock for <code>1 Pulse</code>.</li>
+                        <li><strong>FLESHSMITH (In-Campaign Market):</strong> Spend in-story Credits on weapons, armor, cyberware, vehicles, and consumables, or refresh rotating stock for <code>1 &#x20B1;</code>.</li>
                         <li><strong>QUICK ACTIONS:</strong> Tap pre-generated contextual action buttons (e.g., <em>Look Around</em>, <em>Assess Threat</em>, <em>Hack Terminal</em>, <em>Rest</em>) for fast 1-tap turns, or type any custom action.</li>
                         <li><strong>USE_ABILITY Popup Modal:</strong> Opens a dedicated centered modal popup (matching the 3D D20 roll modal) to select a class subroutine (<em>Titan Slam</em>, <em>Blade Vortex</em>, <em>Neural Override</em>, etc.) and enter optional execution details without cluttering the chat feed.</li>
-                        <li><strong>COMBAT HUD:</strong> Displays active initiative turn order, target intel, enemy HP status (including permanent <code>☠️DEAD</code> tags), and combat log during tactical encounters.</li>
+                        <li><strong>COMBAT HUD &amp; TERMINAL SCROLLBAR:</strong> Displays active initiative turn order, target intel, enemy HP status (including permanent <code>☠️DEAD</code> tags), and combat log during tactical encounters. Drag the glowing scrollbar ball along the right edge of the story terminal to scrub rapidly through long campaign logs.</li>
                         <li><strong>PAUSE / MENU:</strong> Return to the Main Menu or open settings while automatically preserving your campaign state locally.</li>
                     </ul>
                 </li>
@@ -838,6 +847,11 @@
                         <td>Revives a downed <code>0 HP</code> operative back to <code>50% Max HP</code>.</td>
                     </tr>
                     <tr>
+                        <td><strong>Custom AI Portrait Render</strong></td>
+                        <td><code>20 Pulses</code> (optional)</td>
+                        <td>Generates a unique cyberpunk portrait in Unit Initialization (with optional appearance notes), saved permanently on-device and included in Google Drive backups. Preserved free when editing an operative; free default avatars are always available.</td>
+                    </tr>
+                    <tr>
                         <td><strong>Cyberware Install, Auto-Equip, Tuning &amp; Backups</strong></td>
                         <td><strong>FREE (0 Pulses)</strong></td>
                         <td>Equipping, installing cyberware, Auto-Equip, Neural Tuning, Google Drive backups, and Docs exports never cost Pulses.</td>
@@ -855,7 +869,7 @@
                 <li><strong>Local Sovereignty:</strong> All session logs and character templates save automatically to your device's local storage for fast, offline-capable play.</li>
                 <li><strong>Cold Storage Archiving (VAULT):</strong> Archive completed or inactive campaigns to Cold Storage to keep your active story list clean without losing progress.</li>
                 <li><strong>Google Drive Cloud Sync (BACKUPS):</strong> Back up campaign snapshots to 1 of 5 personal Google Drive App Data slots or restore save files across devices&mdash;even if the Cytory game server is offline.</li>
-                <li><strong>Google Docs Story Archive:</strong> Compile full campaign narration, choices, and combat logs directly into an editable Google Doc in your Google Drive.</li>
+                <li><strong>Google Docs Story Archive:</strong> Export any active or archived campaign directly from the Main Menu or in-game <strong>BACKUPS</strong> menu into a richly formatted, editable Google Doc in your Google Drive&mdash;complete with a cyberpunk dossier header, Crew Roster, Campaign Chronicle, and color-coded Operative, Game Master, Combat Check, Enemy Roll, Heal, and Victory blocks mirroring the in-game terminal.</li>
             </ul>
         </div>
 
@@ -903,7 +917,7 @@
     </div>
 
     <footer>
-        &copy; 2026 CYTORY NEURAL SYSTEMS. ALL RIGHTS RESERVED. // <a href="privacy.html">Privacy Policy</a> // SYSTEM VERSION 1.26 (BUILD 26) // LAST UPDATED: DECEMBER 2026
+        &copy; 2026 CYTORY NEURAL SYSTEMS. ALL RIGHTS RESERVED. // <a href="privacy.html">Privacy Policy</a> // <a href="terms.html">Terms of Service</a> // SYSTEM VERSION 1.27 (BUILD 27) // LAST UPDATED: DECEMBER 2026
     </footer>
 
 </body>
